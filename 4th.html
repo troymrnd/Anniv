@@ -1,0 +1,364 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little Frame 💗</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Comic Sans MS', cursive;
+    overflow: hidden;
+
+    background: linear-gradient(
+        120deg,
+        #ffe0ed,
+        #fff0ed,
+        #efd1ff,
+        #ffd9e9
+    );
+    background-size: 300% 300%;
+    animation: gradient 10s ease infinite;
+}
+
+@keyframes gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* PAGE CONTAINER */
+
+.page {
+    width: 360px;
+    min-height: 540px;
+    background: white;
+    border: 4px solid #ffb2d0;
+    outline: 5px solid white;
+    border-radius: 38px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 30px 20px;
+    position: relative;
+
+    box-shadow: 0 15px 40px rgba(255, 120, 170, .15);
+
+    transition: .6s ease;
+}
+
+/* TOP DECORATION */
+
+.dots {
+    position: absolute;
+    top: -14px;
+    display: flex;
+    gap: 8px;
+}
+
+.dots span {
+    width: 26px;
+    height: 26px;
+    background: #ffb2cd;
+    border-radius: 50%;
+}
+
+.dots span:nth-child(2) {
+    background: #ff5c99;
+}
+
+.dots span:nth-child(3) {
+    background: #ffb2cd;
+}
+
+/* TITLE */
+
+.heading {
+    color: #ff68a6;
+    font-size: 17px;
+    font-weight: bold;
+    margin-bottom: 22px;
+}
+
+/* PHOTO FRAME */
+
+.polaroid {
+    width: 225px;
+    background: white;
+    padding: 11px 11px 35px;
+    border-radius: 7px;
+
+    transform: rotate(-3deg);
+
+    box-shadow: 0 10px 25px rgba(0,0,0,.12);
+
+    transition: .4s;
+}
+
+.polaroid:hover {
+    transform: rotate(0deg) scale(1.04);
+}
+
+.polaroid img {
+    width: 100%;
+    height: 195px;
+    object-fit: cover;
+    border-radius: 3px;
+}
+
+.caption {
+    text-align: center;
+    color: #9b8293;
+    font-size: 14px;
+    margin-top: 9px;
+}
+
+/* TEXT */
+
+.main-text {
+    margin-top: 28px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #b783ed;
+}
+
+.main-text span {
+    color: #ed77c3;
+}
+
+.sub-text {
+    color: #ba75d6;
+    margin-top: 8px;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* FLOATING BUTTON */
+
+.okay-btn {
+    margin-top: 27px;
+    border: 3px solid white;
+    background: #ff6398;
+    color: white;
+
+    padding: 13px 32px;
+    border-radius: 50px;
+
+    font-size: 17px;
+    font-weight: bold;
+    font-family: inherit;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 6px 0 #d8497e,
+        0 12px 20px rgba(255, 80, 140, .25);
+
+    animation: float 2s ease-in-out infinite;
+
+    transition: .3s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.okay-btn:hover {
+    background: #ff4386;
+    transform: scale(1.08);
+}
+
+.okay-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #d8497e;
+}
+
+/* PAGE 2 */
+
+#page2 {
+    display: none;
+    text-align: center;
+    justify-content: center;
+}
+
+#page2 h1 {
+    color: #ff68a6;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+#page2 p {
+    color: #b783ed;
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+.heart {
+    font-size: 55px;
+    animation: heartbeat 1s infinite;
+    margin-bottom: 20px;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+/* PAGE INDICATORS */
+
+.indicators {
+    position: fixed;
+    bottom: 20px;
+    display: flex;
+    gap: 8px;
+    background: rgba(255,255,255,.8);
+    padding: 8px 13px;
+    border-radius: 30px;
+}
+
+.indicators span {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #ffb2cf;
+}
+
+.indicators span.active {
+    background: #ff5c99;
+}
+
+/* MOBILE */
+
+@media (max-width: 420px) {
+    .page {
+        width: 85%;
+        min-height: 520px;
+    }
+
+    .polaroid {
+        width: 210px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- FIRST PAGE -->
+
+<div class="page" id="page1">
+
+    <div class="dots">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <div class="heading">
+        our little frame ~
+    </div>
+
+    <div class="polaroid">
+        <img src="2.jpg" alt="Our favorite memory">
+
+        <div class="caption">
+            us — always ~
+        </div>
+    </div>
+
+    <div class="main-text">
+        you + me <span>● ♥</span>
+    </div>
+
+    <div class="sub-text">
+        stay with me always okay?
+    </div>
+
+    <button class="okay-btn" onclick="nextPage()">
+        okay 🥺
+    </button>
+
+</div>
+
+
+<!-- SECOND PAGE -->
+
+<div class="page" id="page2">
+
+    <div class="dots">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <div class="heart">💗</div>
+
+    <h1>YAY!! ♡</h1>
+
+    <p>
+        I knew you'd say yes! 🥺
+        <br><br>
+        Here's to more memories,
+        more laughter, and more
+        beautiful moments together.
+        <br><br>
+        I choose you, always. 💗
+    </p>
+
+    <button class="okay-btn" onclick="backPage()">
+        back ♡
+    </button>
+
+</div>
+
+
+<!-- PAGE INDICATORS -->
+
+<div class="indicators">
+    <span class="active" id="dot1"></span>
+    <span id="dot2"></span>
+</div>
+
+
+<script>
+
+function nextPage() {
+    document.getElementById("page1").style.display = "none";
+
+    document.getElementById("page2").style.display = "flex";
+
+    document.getElementById("dot1").classList.remove("active");
+    document.getElementById("dot2").classList.add("active");
+}
+
+function backPage() {
+    document.getElementById("page2").style.display = "none";
+
+    document.getElementById("page1").style.display = "flex";
+
+    document.getElementById("dot2").classList.remove("active");
+    document.getElementById("dot1").classList.add("active");
+}
+
+</script>
+
+</body>
+</html>
